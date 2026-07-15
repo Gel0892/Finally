@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>London Requirement</title>
+<style>
+  :root{
+    --pink:#ff6ec7;
+    --gold:#ffd166;
+    --cyan:#5ef1ff;
+    --purple:#c17bff;
+    --orange:#ff9a5a;
+    --lime:#a8ff60;
+    --rose:#ff4d8d;
+  }
+
+  html,body{
+    margin:0;
+    padding:0;
+    width:100%;
+    height:100%;
+    overflow:hidden;
+    background:
+      radial-gradient(ellipse at 20% 20%, rgba(120,60,180,0.35), transparent 55%),
+      radial-gradient(ellipse at 80% 30%, rgba(40,80,180,0.3), transparent 50%),
+      radial-gradient(ellipse at 50% 80%, rgba(180,40,120,0.3), transparent 55%),
+      radial-gradient(circle at center, #0d0b2b 0%, #05040f 60%, #000 100%);
+    font-family: sans-serif;
+  }
+
+  .sky{
+    position:fixed;
+    inset:0;
+    z-index:0;
+  }
+
+  .star{
+    position:absolute;
+    background:#fff;
+    border-radius:50%;
+    opacity:0.8;
+    animation: twinkle linear infinite;
+  }
+
+  @keyframes twinkle{
+    0%,100%{ opacity:0.15; transform:scale(1); }
+    50%{ opacity:1; transform:scale(1.4); }
+  }
+
+  .shooting-star{
+    position:absolute;
+    width:2px;
+    height:2px;
+    background:linear-gradient(90deg, #fff, rgba(255,255,255,0));
+    border-radius:50%;
+    filter:drop-shadow(0 0 6px #fff);
+    animation: shoot linear infinite;
+  }
+
+  @keyframes shoot{
+    0%{ transform: translate(0,0) scaleX(1); opacity:1; }
+    70%{ opacity:1; }
+    100%{ transform: translate(-500px, 500px) scaleX(0.3); opacity:0; }
+  }
+
+  .nebula-glow{
+    position:fixed;
+    inset:0;
+    z-index:0;
+    pointer-events:none;
+    mix-blend-mode:screen;
+    background:
+      radial-gradient(circle at 30% 60%, rgba(255,110,199,0.08), transparent 40%),
+      radial-gradient(circle at 70% 20%, rgba(94,241,255,0.08), transparent 40%);
+    animation: driftGlow 20s ease-in-out infinite alternate;
+  }
+
+  @keyframes driftGlow{
+    0%{ transform: translate(0,0); }
+    100%{ transform: translate(-3%, 3%); }
+  }
+
+  .stage{
+    position:fixed;
+    inset:0;
+    z-index:2;
+    pointer-events:none;
+  }
+
+  .floater{
+    position:absolute;
+    white-space:nowrap;
+    font-weight:700;
+    user-select:none;
+    will-change: transform, opacity;
+    animation-name: floatUp;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+  }
+
+  @keyframes floatUp{
+    0%{
+      transform: translate(0, 0) rotate(var(--r0, 0deg)) scale(var(--s0,1));
+      opacity:0;
+    }
+    8%{
+      opacity: var(--peak-op, 0.95);
+    }
+    50%{
+      transform: translate(var(--dx, 40px), calc(var(--travel, -70vh) * 0.5)) rotate(var(--r1, 10deg)) scale(var(--s1,1.05));
+    }
+    92%{
+      opacity: var(--peak-op, 0.95);
+    }
+    100%{
+      transform: translate(calc(var(--dx, 40px) * 2), var(--travel, -70vh)) rotate(var(--r2, -8deg)) scale(var(--s2,0.9));
+      opacity:0;
+    }
+  }
+
+  .center-wrap{
+    position:fixed;
+    inset:0;
+    z-index:3;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    pointer-events:none;
+    text-align:center;
+    padding:0 20px;
+  }
+
+  .headline{
+    font-family: 'Brush Script MT', 'Segoe Script', cursive;
+    font-size: clamp(28px, 6vw, 56px);
+    color:#fff;
+    text-shadow:
+      0 0 10px #ff6ec7,
+      0 0 25px #c17bff,
+      0 0 45px #5ef1ff;
+    margin-bottom: 10px;
+    letter-spacing: 1px;
+    animation: gentlePulse 3s ease-in-out infinite;
+  }
+
+  @keyframes gentlePulse{
+    0%,100%{ transform: scale(1); }
+    50%{ transform: scale(1.03); }
+  }
+
+  .counter-box{
+    background: rgba(15, 10, 35, 0.55);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 20px;
+    padding: 18px 36px;
+    backdrop-filter: blur(6px);
+    box-shadow: 0 0 40px rgba(193,123,255,0.25);
+  }
+
+  .counter{
+    font-family: 'Courier New', monospace;
+    font-size: clamp(40px, 10vw, 90px);
+    font-weight:800;
+    background: linear-gradient(90deg, var(--pink), var(--gold), var(--cyan), var(--purple), var(--rose));
+    background-size: 300% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: shimmer 3s linear infinite;
+    line-height:1;
+  }
+
+  @keyframes shimmer{
+    0%{ background-position: 0% 50%; }
+    100%{ background-position: 300% 50%; }
+  }
+
+  .counter-sub{
+    font-family: 'Trebuchet MS', sans-serif;
+    color: #cfc7ff;
+    font-size: clamp(12px, 2vw, 16px);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-top: 6px;
+    opacity:0.85;
+  }
+
+  .done-msg{
+    font-family: 'Georgia', serif;
+    font-style: italic;
+    color: #ffe6f4;
+    font-size: clamp(16px, 3vw, 24px);
+    margin-top: 14px;
+    opacity:0;
+    text-shadow: 0 0 20px #ff6ec7;
+    animation: revealDone 1.2s ease forwards;
+    animation-play-state: paused;
+  }
+
+  .done-msg.show{
+    animation-play-state: running;
+  }
+
+  @keyframes revealDone{
+    0%{ opacity:0; transform: translateY(10px); }
+    100%{ opacity:1; transform: translateY(0); }
+  }
+
+  .burst-heart{
+    position:fixed;
+    top:50%;
+    left:50%;
+    font-size: 20px;
+    pointer-events:none;
+    z-index:4;
+    animation: burstOut 1.6s ease-out forwards;
+  }
+
+  @keyframes burstOut{
+    0%{
+      transform: translate(-50%,-50%) scale(0.4);
+      opacity:1;
+    }
+    100%{
+      transform: translate(calc(-50% + var(--bx)), calc(-50% + var(--by))) scale(1.2);
+      opacity:0;
+    }
+  }
+</style>
+</head>
+<body>
+
+  <div class="sky" id="sky"></div>
+  <div class="nebula-glow"></div>
+  <div class="stage" id="stage"></div>
+
+  <div class="center-wrap">
+    <div class="headline">I love you, baby!</div>
+    <div class="counter-box">
+      <div class="counter" id="counter">0</div>
+      <div class="counter-sub">times and counting</div>
+    </div>
+    <div class="done-msg" id="doneMsg">...and a thousand and one more, always.</div>
+  </div>
+
+<script>
+  // ---------- Starfield ----------
+  const sky = document.getElementById('sky');
+  const STAR_COUNT = 140;
+  for(let i=0;i<STAR_COUNT;i++){
+    const s = document.createElement('div');
+    s.className = 'star';
+    const size = Math.random()*2 + 0.5;
+    s.style.width = size+'px';
+    s.style.height = size+'px';
+    s.style.top = Math.random()*100+'%';
+    s.style.left = Math.random()*100+'%';
+    s.style.animationDuration = (Math.random()*3 + 2)+'s';
+    s.style.animationDelay = (Math.random()*4)+'s';
+    sky.appendChild(s);
+  }
+
+  function spawnShootingStar(){
+    const st = document.createElement('div');
+    st.className = 'shooting-star';
+    st.style.top = (Math.random()*40)+'%';
+    st.style.left = (60 + Math.random()*35)+'%';
+    st.style.animationDuration = (1 + Math.random()*1.2)+'s';
+    sky.appendChild(st);
+    setTimeout(()=> st.remove(), 2500);
+  }
+  setInterval(spawnShootingStar, 2200);
+
+  // ---------- Floating "I love you, baby!" ----------
+  const stage = document.getElementById('stage');
+  const fonts = [
+    "'Brush Script MT', cursive",
+    "'Georgia', serif",
+    "'Trebuchet MS', sans-serif",
+    "'Comic Sans MS', cursive",
+    "'Courier New', monospace",
+    "'Papyrus', fantasy",
+    "'Segoe Print', cursive",
+    "'Impact', sans-serif",
+    "'Times New Roman', serif",
+    "'Verdana', sans-serif",
+    "'Palatino Linotype', serif",
+    "'Lucida Handwriting', cursive"
+  ];
+  const colors = ['#ff6ec7','#ffd166','#5ef1ff','#c17bff','#ff9a5a','#a8ff60','#ff4d8d','#7bffcf','#ffb3f0','#8ab4ff'];
+  const texts = ["I love you, baby!", "I love you, baby! 💫", "I love you, baby! ✨", "I love you, baby! 💖"];
+
+  function spawnFloater(){
+    const el = document.createElement('div');
+    el.className = 'floater';
+    el.textContent = texts[Math.floor(Math.random()*texts.length)];
+
+    const font = fonts[Math.floor(Math.random()*fonts.length)];
+    const color = colors[Math.floor(Math.random()*colors.length)];
+    const size = (Math.random()*22 + 16).toFixed(0);
+    const duration = (Math.random()*10 + 9).toFixed(1);
+    const startLeft = Math.random()*90;
+    const startTop = 60 + Math.random()*35;
+    const dx = (Math.random()*160 - 80).toFixed(0)+'px';
+    const travel = -(90 + Math.random()*40)+'vh';
+    const r0 = (Math.random()*20 - 10).toFixed(0)+'deg';
+    const r1 = (Math.random()*30 - 15).toFixed(0)+'deg';
+    const r2 = (Math.random()*30 - 15).toFixed(0)+'deg';
+    const s0 = (0.7 + Math.random()*0.3).toFixed(2);
+    const s1 = (0.9 + Math.random()*0.3).toFixed(2);
+    const s2 = (0.6 + Math.random()*0.3).toFixed(2);
+
+    el.style.left = startLeft+'%';
+    el.style.top = startTop+'%';
+    el.style.fontFamily = font;
+    el.style.fontSize = size+'px';
+    el.style.color = color;
+    el.style.textShadow = `0 0 8px ${color}, 0 0 18px ${color}`;
+    el.style.animationDuration = duration+'s';
+    el.style.setProperty('--dx', dx);
+    el.style.setProperty('--travel', travel);
+    el.style.setProperty('--r0', r0);
+    el.style.setProperty('--r1', r1);
+    el.style.setProperty('--r2', r2);
+    el.style.setProperty('--s0', s0);
+    el.style.setProperty('--s1', s1);
+    el.style.setProperty('--s2', s2);
+    el.style.setProperty('--peak-op', (0.75 + Math.random()*0.25).toFixed(2));
+
+    stage.appendChild(el);
+    setTimeout(()=> el.remove(), duration*1000 + 300);
+  }
+
+  const counterEl = document.getElementById('counter');
+  const doneMsg = document.getElementById('doneMsg');
+  const counterSub = document.querySelector('.counter-sub');
+  const TARGET = 1001;
+  let count = 0;
+
+  const INTRO_FLOATERS = 18;
+  const INTRO_DURATION = 2400; // ms
+  counterSub.textContent = 'getting ready...';
+
+  for(let i=0;i<INTRO_FLOATERS;i++){
+    setTimeout(spawnFloater, (i / INTRO_FLOATERS) * INTRO_DURATION);
+  }
+
+  function startCounting(){
+    counterSub.textContent = 'times and counting';
+    tick();
+  }
+
+  function tick(){
+    if(count >= TARGET){
+      counterEl.textContent = TARGET;
+      counterSub.textContent = 'and always';
+      doneMsg.classList.add('show');
+      celebrate();
+      return;
+    }
+    count += 1;
+    counterEl.textContent = count;
+    spawnFloater();
+
+    const delay = count < 300 ? (40 + Math.random()*25)
+                : count < 700 ? (28 + Math.random()*18)
+                : (18 + Math.random()*14);
+    setTimeout(tick, delay);
+  }
+
+  setTimeout(startCounting, INTRO_DURATION + 400);
+
+  function celebrate(){
+    const hearts = ['💖','💕','💗','💓','💞','✨'];
+    for(let i=0;i<40;i++){
+      setTimeout(()=>{
+        const h = document.createElement('div');
+        h.className = 'burst-heart';
+        h.textContent = hearts[Math.floor(Math.random()*hearts.length)];
+        const angle = Math.random()*Math.PI*2;
+        const dist = 120 + Math.random()*260;
+        h.style.setProperty('--bx', Math.cos(angle)*dist+'px');
+        h.style.setProperty('--by', Math.sin(angle)*dist+'px');
+        h.style.fontSize = (16 + Math.random()*20)+'px';
+        document.body.appendChild(h);
+        setTimeout(()=> h.remove(), 1700);
+      }, i*40);
+    }
+  }
+</script>
+
+</body>
+</html>
